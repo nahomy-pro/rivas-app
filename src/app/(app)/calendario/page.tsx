@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { esAdmin } from "@/lib/permisos";
 import { datosEstado } from "@/lib/proyectos";
@@ -19,6 +20,7 @@ type Entrada = {
 // Calendario de la semana: qué sub va a qué obra cada día.
 export default async function CalendarioPage({ searchParams }: PageProps<"/calendario">) {
   const { semana } = await searchParams;
+  await connection(); // "hoy" se calcula al abrir la pantalla, nunca antes
   const hoy = hoyEnFlorida();
   const lunes = lunesDe(typeof semana === "string" && fechaValida(semana) ? semana : hoy);
   const dias = diasDeLaSemana(lunes);

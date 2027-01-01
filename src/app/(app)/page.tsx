@@ -57,7 +57,7 @@ export default async function ProyectosPage({ searchParams }: PageProps<"/">) {
         >
           {filtro && <input type="hidden" name="estado" value={filtro} />}
         </Buscador>
-        <nav aria-label="Filtrar por estado" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1">
+        <nav aria-label="Filtrar por estado" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]">
           {filtros.map((f) => {
             const activo = f.valor === filtro;
             return (
