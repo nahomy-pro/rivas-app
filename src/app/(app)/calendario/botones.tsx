@@ -19,7 +19,7 @@ export function Quitar({ id, nombre }: { id: string; nombre: string }) {
         setError(Boolean(r.error));
         setOcupado(false);
       }}
-      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-lg leading-none disabled:opacity-40 ${
+      className={`-my-2 -mr-2.5 flex size-11 shrink-0 items-center justify-center rounded-full text-lg leading-none disabled:opacity-40 ${
         error ? "text-red-700" : "text-texto-suave"
       }`}
     >
@@ -39,7 +39,7 @@ export function MarcarTrabajado({ asignacionId, fecha }: { asignacionId: string;
     setOcupado(false);
   };
   const boton =
-    "h-8 rounded-lg border border-borde px-2.5 text-xs font-semibold active:bg-stone-100 disabled:opacity-50";
+    "h-11 rounded-xl border border-borde px-4 text-sm font-semibold active:bg-stone-100 disabled:opacity-50";
   return (
     <span className="flex flex-wrap items-center gap-1.5">
       <span className="text-xs text-texto-suave">¿Trabajó?</span>

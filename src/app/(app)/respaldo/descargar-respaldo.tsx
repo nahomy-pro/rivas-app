@@ -99,7 +99,7 @@ export function DescargarRespaldo() {
           className={campo}
         />
       </label>
-      {error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+      {error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-800">{error}</p>}
       {listo && <p className="rounded-xl bg-green-50 p-3 text-sm font-semibold text-green-800">{listo}</p>}
       <button
         type="submit"

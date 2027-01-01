@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { Logo } from "@/components/logo";
+import Cargando from "@/components/cargando";
 import { redirect } from "next/navigation";
 import { getVerifiedUser } from "@/lib/supabase/server";
 import { esAdmin } from "@/lib/permisos";
@@ -32,7 +33,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
       {/* pb deja lugar para la barra de abajo (en la compu va arriba). */}
       <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col pb-24 md:pb-10 print:pb-0">
         {/* La sesión se lee al momento del pedido, por eso va dentro de Suspense. */}
-        <Suspense fallback={<p className="px-5 py-6 text-texto-suave">Cargando…</p>}>
+        <Suspense fallback={<Cargando />}>
           <SoloConSesion>{children}</SoloConSesion>
         </Suspense>
       </div>

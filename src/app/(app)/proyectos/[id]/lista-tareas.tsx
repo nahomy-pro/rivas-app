@@ -84,7 +84,7 @@ export function ListaTareas({ proyectoId, tareas }: { proyectoId: string; tareas
           Agregar
         </button>
       </form>
-      {error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+      {error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-800">{error}</p>}
 
       {hechas.length > 0 && (
         <details className="group">

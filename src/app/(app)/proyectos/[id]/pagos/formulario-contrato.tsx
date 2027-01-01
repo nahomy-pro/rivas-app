@@ -151,7 +151,7 @@ export function FormularioContrato({
         )}
       </section>
 
-      {estado.error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-800">{estado.error}</p>}
+      {estado.error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-800">{estado.error}</p>}
 
       <button
         type="submit"

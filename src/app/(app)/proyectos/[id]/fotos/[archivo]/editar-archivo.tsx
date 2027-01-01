@@ -31,7 +31,7 @@ export function EditarArchivo({ archivo, dia }: { archivo: ArchivoProyecto; dia:
     return (
       <div className="flex flex-col gap-2">
         {estado.listo && !guardando && <p className="text-sm font-semibold text-green-800">Cambios guardados.</p>}
-        {estado.error && <p className="text-sm text-red-700">{estado.error}</p>}
+        {estado.error && <p role="alert" className="text-sm text-red-700">{estado.error}</p>}
         <button
           type="button"
           onClick={() => setAbierto(true)}
@@ -47,7 +47,7 @@ export function EditarArchivo({ archivo, dia }: { archivo: ArchivoProyecto; dia:
         >
           {borrando ? "Borrando…" : `Borrar ${que}`}
         </button>
-        {errorBorrar && <p className="text-sm text-red-700">{errorBorrar}</p>}
+        {errorBorrar && <p role="alert" className="text-sm text-red-700">{errorBorrar}</p>}
       </div>
     );
   }
@@ -101,7 +101,7 @@ export function EditarArchivo({ archivo, dia }: { archivo: ArchivoProyecto; dia:
           className="h-12 rounded-xl border border-borde bg-white px-3 text-base"
         />
       </label>
-      {estado.error && <p className="text-sm text-red-700">{estado.error}</p>}
+      {estado.error && <p role="alert" className="text-sm text-red-700">{estado.error}</p>}
       <div className="grid grid-cols-2 gap-2">
         <button type="button" onClick={() => setAbierto(false)} className="h-12 rounded-xl border border-borde bg-white font-semibold">
           Cancelar

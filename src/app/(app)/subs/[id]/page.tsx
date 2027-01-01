@@ -253,7 +253,7 @@ function Dato({ nombre, children }: { nombre: string; children: React.ReactNode 
   return (
     <div className="flex flex-col gap-0.5">
       <span className="text-xs text-texto-suave">{nombre}</span>
-      <span className="whitespace-pre-line">{children || <span className="text-stone-400">—</span>}</span>
+      <span className="whitespace-pre-line">{children || <span className="text-texto-suave">—</span>}</span>
     </div>
   );
 }

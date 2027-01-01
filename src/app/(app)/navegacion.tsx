@@ -60,7 +60,8 @@ export function Navegacion({ arriba = false, conPagos = false }: { arriba?: bool
             <path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" />
             <path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.2.6 3.5 2.8 3.5 6" />
           </svg>
-          Subcontratistas
+          {/* En el celular "Subcontratistas" no entra bien en una de las cuatro columnas. */}
+          {arriba ? "Subcontratistas" : "Subs"}
         </Link>
       </div>
     </nav>

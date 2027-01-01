@@ -61,7 +61,7 @@ export default async function FotosPage({ params, searchParams }: PageProps<"/pr
         <SubirArchivos proyectoId={id} etapaInicial={(filtro as ArchivoProyecto["etapa"]) ?? etapaSugerida(proyecto.estado)} />
 
         {error && (
-          <p className="rounded-2xl bg-red-50 p-4 text-sm text-red-800">
+          <p role="alert" className="rounded-2xl bg-red-50 p-4 text-sm text-red-800">
             No se pudieron cargar las fotos. Revisá la conexión y probá de nuevo.
           </p>
         )}

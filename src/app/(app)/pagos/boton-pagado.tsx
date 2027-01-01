@@ -2,10 +2,12 @@
 
 import { useState, useTransition } from "react";
 import { METODOS, dinero } from "@/lib/cobros";
+import { useAvisar } from "./avisos";
 import { marcarPagado } from "./acciones";
 
 // "Pagado": primero se elige cómo se le pagó y después se confirma. Anota el pago en todas sus obras de una vez.
 export function BotonPagado({ subId, nombre, total }: { subId: string; nombre: string; total: number }) {
+  const avisar = useAvisar();
   const [abierto, setAbierto] = useState(false);
   const [metodo, setMetodo] = useState("zelle");
   const [error, setError] = useState<string | null>(null);
@@ -27,6 +29,7 @@ export function BotonPagado({ subId, nombre, total }: { subId: string; nombre: s
     startTransition(async () => {
       const r = await marcarPagado(subId, total, metodo);
       setError(r.error ?? null);
+      if (!r.error) avisar(`Listo: se anotó el pago de ${dinero(total)} a ${nombre}.`);
     });
 
   return (
@@ -40,7 +43,7 @@ export function BotonPagado({ subId, nombre, total }: { subId: string; nombre: s
             role="radio"
             aria-checked={metodo === m.valor}
             onClick={() => setMetodo(m.valor)}
-            className={`h-10 rounded-xl border px-3 text-sm font-semibold ${
+            className={`h-11 rounded-xl border px-3 text-sm font-semibold ${
               metodo === m.valor ? "border-tinta bg-tinta text-white" : "border-borde bg-white"
             }`}
           >
@@ -48,7 +51,7 @@ export function BotonPagado({ subId, nombre, total }: { subId: string; nombre: s
           </button>
         ))}
       </div>
-      {error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+      {error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-800">{error}</p>}
       <div className="flex gap-2">
         <button
           type="button"
