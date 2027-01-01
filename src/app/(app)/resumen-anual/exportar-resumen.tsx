@@ -111,7 +111,7 @@ export function ExportarResumen({ anio, porProyecto, totales, cobros, pagosSubs,
         Baja un archivo con el resumen por proyecto y el detalle de cada cobro, cada pago a subs y cada gasto del año, para
         abrir en Excel. No trae SSN ni EIN.
       </p>
-      {error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+      {error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-800">{error}</p>}
       {listo && <p className="rounded-xl bg-green-50 p-3 text-sm text-green-800">Listo, se descargó.</p>}
       <button
         type="button"

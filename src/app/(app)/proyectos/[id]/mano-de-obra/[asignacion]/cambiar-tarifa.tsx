@@ -43,7 +43,7 @@ export function CambiarTarifa({ asignacionId, tarifa }: { asignacionId: string; 
         <input name="tarifa_diaria" inputMode="decimal" required defaultValue={tarifa} className={campo} />
       </label>
       <p className="text-xs text-texto-suave">Se usa para los días que cargues de ahora en adelante; los ya cargados no cambian.</p>
-      {estado.error && <p className="text-sm text-red-700">{estado.error}</p>}
+      {estado.error && <p role="alert" className="text-sm text-red-700">{estado.error}</p>}
       <div className="grid grid-cols-2 gap-2">
         <button type="button" onClick={() => setAbierto(false)} className="h-11 rounded-xl border border-borde font-semibold">
           Cancelar

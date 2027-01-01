@@ -214,7 +214,7 @@ export function ExportarContador({ anio, minimo, empresa, necesitan, todos, deta
           className={campo}
         />
       </label>
-      {error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+      {error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-800">{error}</p>}
       {listo && (
         <p className="rounded-xl bg-green-50 p-3 text-sm text-green-800">
           <strong>Listo.</strong> Para abrirlo hace falta 7-Zip (Windows) o Keka (Mac), y adentro está la planilla para Excel.

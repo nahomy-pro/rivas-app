@@ -100,11 +100,11 @@ export default async function CalendarioPage({ searchParams }: PageProps<"/calen
               key={fecha}
               className={`flex flex-col rounded-2xl bg-white px-4 py-3 shadow-sm ${esHoy ? "ring-2 ring-obra" : ""}`}
             >
-              <h2 className="flex items-center gap-2 font-semibold">
+              <h2 className="flex flex-wrap items-center gap-2 font-semibold">
                 {tituloDia(fecha)}
                 {esHoy && <span className="rounded-full bg-obra px-2 py-0.5 text-xs font-semibold text-white">Hoy</span>}
+                {delDia.length === 0 && <span className="ml-auto text-sm font-normal text-texto-suave">Nadie programado</span>}
               </h2>
-              {delDia.length === 0 && <p className="pt-1 text-sm text-texto-suave">Nadie programado.</p>}
               {obras.map((proyectoId) => {
                 const entradas = delDia.filter((e) => e.proyecto_id === proyectoId);
                 return (

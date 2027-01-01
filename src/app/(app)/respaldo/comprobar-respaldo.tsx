@@ -78,7 +78,7 @@ export function ComprobarRespaldo() {
           className={campo}
         />
       </label>
-      {error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+      {error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-800">{error}</p>}
       {resultado && (
         <div className="flex flex-col gap-2 rounded-xl bg-green-50 p-3 text-sm text-green-900">
           <p className="font-semibold">

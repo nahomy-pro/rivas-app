@@ -7,6 +7,8 @@ export function BotonSalir() {
   const router = useRouter();
 
   async function salir() {
+    // Está al lado de "Respaldo": un toque sin querer obligaba a entrar de nuevo con el código.
+    if (!confirm("¿Cerrar la sesión? Para volver a entrar vas a necesitar la contraseña y el código.")) return;
     await createClient().auth.signOut();
     router.replace("/login");
     router.refresh();

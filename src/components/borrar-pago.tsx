@@ -26,7 +26,7 @@ export function BorrarPago({
 
   return (
     <span className="flex flex-col items-end">
-      <button type="button" onClick={borrar} disabled={borrando} className="text-xs font-semibold text-red-700 disabled:opacity-60">
+      <button type="button" onClick={borrar} disabled={borrando} className="relative text-xs font-semibold text-red-700 after:absolute after:-inset-x-1.5 after:-inset-y-3.5 disabled:opacity-60">
         {borrando ? "Borrando…" : etiqueta}
       </button>
       {error && <span className="text-xs text-red-700">{error}</span>}

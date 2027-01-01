@@ -230,7 +230,7 @@ export function CalendarioDias({
         </button>
       )}
 
-      {error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-800">{error}</p>}
+      {error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-800">{error}</p>}
 
       {nuevos.length > 0 && (
         <button

@@ -112,7 +112,7 @@ export function FormularioProgramar({
         Nota (opcional)
         <input name="nota" maxLength={200} placeholder="Ej.: llevar la escalera grande" className={campo} />
       </label>
-      {estado.error && <p className="rounded-xl bg-red-50 p-3 text-sm text-red-800">{estado.error}</p>}
+      {estado.error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-800">{estado.error}</p>}
       <div className="grid grid-cols-2 gap-2">
         <button type="button" onClick={() => setAbierto(false)} className="h-12 rounded-xl border border-borde bg-white font-semibold">
           Cancelar

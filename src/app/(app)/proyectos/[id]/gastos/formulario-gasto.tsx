@@ -185,7 +185,7 @@ export function FormularioGasto({ proyectoId }: { proyectoId: string }) {
         <input name="nota" maxLength={500} placeholder="Ej.: devolver 2 cajas que sobraron" className={campo} />
       </label>
       {(errorRecibo || estado.error) && (
-        <p className="rounded-xl bg-red-50 p-3 text-sm text-red-800">{errorRecibo ?? estado.error}</p>
+        <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-800">{errorRecibo ?? estado.error}</p>
       )}
       <div className="grid grid-cols-2 gap-2">
         <button type="button" onClick={() => setAbierto(false)} className="h-12 rounded-xl border border-borde bg-white font-semibold">

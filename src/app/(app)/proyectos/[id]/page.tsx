@@ -13,6 +13,7 @@ import { cargarManoDeObra } from "./mano-de-obra/datos";
 import { TablaManoDeObra } from "./mano-de-obra/tabla";
 import { cargarGastos } from "./gastos/datos";
 import { TarjetaGanancia } from "./gastos/tarjeta-ganancia";
+import { Accesos } from "./accesos";
 import { ListaTareas } from "./lista-tareas";
 import { resumenGanancia } from "@/lib/gastos";
 
@@ -65,6 +66,8 @@ export default async function ProyectoPage({ params }: PageProps<"/proyectos/[id
       </Encabezado>
 
       <div className="flex flex-col gap-3 px-4 py-4">
+        <Accesos id={proyecto.id} telefono={cliente.telefono} direccion={proyecto.direccion_obra} conGastos={admin} />
+
         <section className="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-sm">
           <h2 className="font-semibold">Trabajo</h2>
           <Dato nombre="Tipo">{proyecto.tipo_trabajo}</Dato>
@@ -138,7 +141,7 @@ export default async function ProyectoPage({ params }: PageProps<"/proyectos/[id
           </section>
         )}
 
-        <section className="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-sm">
+        <section id="fotos" className="flex scroll-mt-4 flex-col gap-3 rounded-2xl bg-white p-4 shadow-sm">
           <div className="flex items-baseline justify-between gap-2">
             <h2 className="font-semibold">Fotos y videos</h2>
             {(cantidad ?? 0) > 0 && (
@@ -187,7 +190,7 @@ function Dato({ nombre, children }: { nombre: string; children: React.ReactNode 
   return (
     <div className="flex flex-col gap-0.5">
       <span className="text-xs text-texto-suave">{nombre}</span>
-      <span className="whitespace-pre-line">{children || <span className="text-stone-400">—</span>}</span>
+      <span className="whitespace-pre-line">{children || <span className="text-texto-suave">—</span>}</span>
     </div>
   );
 }

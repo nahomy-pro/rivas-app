@@ -28,7 +28,7 @@ export function MostrarTin({ subId, oculto }: { subId: string; oculto: string })
         type="button"
         onClick={alternar}
         disabled={cargando}
-        className="min-h-9 rounded-lg border border-borde px-3 text-sm font-semibold disabled:opacity-60"
+        className="min-h-11 rounded-lg border border-borde px-3 text-sm font-semibold disabled:opacity-60"
       >
         {cargando ? "…" : completo ? "Ocultar" : "Mostrar"}
       </button>

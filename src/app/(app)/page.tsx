@@ -3,6 +3,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { ESTADOS, coincideBusqueda, datosEstado, rangoFechas } from "@/lib/proyectos";
 import { esAdmin } from "@/lib/permisos";
+import { Buscador } from "@/components/buscador";
 import { CuentasEnInicio } from "./pendientes/cuentas-en-inicio";
 
 // Lista de proyectos con filtro por estado (pantalla 1 de los bocetos).
@@ -47,33 +48,15 @@ export default async function ProyectosPage({ searchParams }: PageProps<"/">) {
             </svg>
           </Link>
         </div>
-        <form role="search" action="/" className="relative">
+        <Buscador
+          ruta="/"
+          busqueda={busqueda}
+          etiqueta="Buscar proyecto"
+          ejemplo="Cliente, dirección, teléfono…"
+          sinBusqueda={filtro ? `/?estado=${filtro}` : "/"}
+        >
           {filtro && <input type="hidden" name="estado" value={filtro} />}
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-stone-400">
-            <circle cx="11" cy="11" r="7" />
-            <path d="m20 20-3.5-3.5" />
-          </svg>
-          <input
-            type="search"
-            name="q"
-            defaultValue={busqueda}
-            key={busqueda}
-            enterKeyHint="search"
-            autoComplete="off"
-            aria-label="Buscar proyecto"
-            placeholder="Buscar cliente, dirección, teléfono…"
-            className="h-11 w-full rounded-xl bg-white pr-11 pl-10 text-base text-tinta outline-none placeholder:text-stone-400 focus:ring-2 focus:ring-obra/40 [&::-webkit-search-cancel-button]:hidden"
-          />
-          {busqueda && (
-            <Link
-              href={filtro ? `/?estado=${filtro}` : "/"}
-              aria-label="Borrar la búsqueda"
-              className="absolute top-0 right-0 flex size-11 items-center justify-center text-xl text-stone-500"
-            >
-              ×
-            </Link>
-          )}
-        </form>
+        </Buscador>
         <nav aria-label="Filtrar por estado" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1">
           {filtros.map((f) => {
             const activo = f.valor === filtro;
@@ -82,7 +65,7 @@ export default async function ProyectosPage({ searchParams }: PageProps<"/">) {
                 key={f.nombre}
                 href={conBusqueda(f.valor ? { estado: f.valor } : {})}
                 aria-current={activo ? "page" : undefined}
-                className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm ${
+                className={`flex min-h-11 shrink-0 items-center rounded-full px-4 text-sm ${
                   activo ? "bg-white font-semibold text-tinta" : "bg-tinta-suave text-stone-300"
                 }`}
               >
@@ -101,7 +84,7 @@ export default async function ProyectosPage({ searchParams }: PageProps<"/">) {
           </Suspense>
         )}
         {error && (
-          <p className="rounded-2xl bg-red-50 p-4 text-sm text-red-800">
+          <p role="alert" className="rounded-2xl bg-red-50 p-4 text-sm text-red-800">
             No se pudieron cargar los proyectos. Revisá la conexión y probá de nuevo.
           </p>
         )}

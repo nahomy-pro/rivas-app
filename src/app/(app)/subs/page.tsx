@@ -2,23 +2,23 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { esAdmin } from "@/lib/permisos";
 import { MINIMO_1099, anioActual, dinero, iniciales, type SubPrivado } from "@/lib/subs";
+import { coincideBusqueda } from "@/lib/proyectos";
+import { Buscador } from "@/components/buscador";
 import { cargarPendientes } from "../pendientes/datos";
 
 // Lista de subcontratistas con búsqueda (pantalla 5 de los bocetos).
 export default async function SubsPage({ searchParams }: PageProps<"/subs">) {
   const { q } = await searchParams;
-  // Se quitan los caracteres que tienen significado en el filtro de Supabase.
-  const busqueda = typeof q === "string" ? q.replace(/[,()%*\\":]/g, " ").trim() : "";
+  const busqueda = typeof q === "string" ? q.trim().slice(0, 100) : "";
 
   const supabase = await createClient();
   const anio = anioActual();
   const admin = await esAdmin();
 
-  let consulta = supabase.from("subcontratistas").select("id, nombre, oficio, activo").order("activo", { ascending: false }).order("nombre");
-  if (busqueda) consulta = consulta.or(`nombre.ilike.%${busqueda}%,oficio.ilike.%${busqueda}%`);
+  const consulta = supabase.from("subcontratistas").select("id, nombre, oficio, activo").order("activo", { ascending: false }).order("nombre");
 
   // Lo que solo ve un administrador: tarifa, W-9 y lo pagado en el año.
-  const [{ data: subs, error }, privados, pagos, cuentas] = await Promise.all([
+  const [{ data: todos, error }, privados, pagos, cuentas] = await Promise.all([
     consulta,
     admin
       ? supabase.from("subcontratistas_privado").select("subcontratista_id, tarifa_diaria, w9_firmado")
@@ -32,6 +32,8 @@ export default async function SubsPage({ searchParams }: PageProps<"/subs">) {
       : Promise.resolve({ data: [] }),
     admin ? cargarPendientes(supabase).catch(() => null) : Promise.resolve(null),
   ]);
+  // La búsqueda se hace acá y no en la base, para que no importen los acentos.
+  const subs = todos?.filter((s) => coincideBusqueda(busqueda, [s.nombre, s.oficio]));
   // Lo que se le debe ya a cada sub (la misma cuenta que Cuentas pendientes).
   const debeDe = new Map((cuentas?.subs ?? []).map((s) => [s.id, s.total]));
 
@@ -60,20 +62,7 @@ export default async function SubsPage({ searchParams }: PageProps<"/subs">) {
             </svg>
           </Link>
         </div>
-        <form action="/subs" role="search" className="flex h-11 items-center gap-2.5 rounded-xl bg-tinta-suave px-3.5">
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A8A29E" strokeWidth="2" strokeLinecap="round">
-            <circle cx="11" cy="11" r="7" />
-            <path d="M20 20l-3.5-3.5" />
-          </svg>
-          <input
-            type="search"
-            name="q"
-            defaultValue={busqueda}
-            aria-label="Buscar por nombre u oficio"
-            placeholder="Buscar por nombre u oficio"
-            className="min-w-0 flex-1 bg-transparent text-base text-white outline-none placeholder:text-stone-400"
-          />
-        </form>
+        <Buscador ruta="/subs" busqueda={busqueda} etiqueta="Buscar por nombre u oficio" ejemplo="Nombre u oficio…" />
       </div>
 
       <div className="flex flex-col gap-2 px-4 py-4">
@@ -99,7 +88,7 @@ export default async function SubsPage({ searchParams }: PageProps<"/subs">) {
         )}
 
         {error && (
-          <p className="rounded-2xl bg-red-50 p-4 text-sm text-red-800">
+          <p role="alert" className="rounded-2xl bg-red-50 p-4 text-sm text-red-800">
             No se pudieron cargar los subcontratistas. Revisá la conexión y probá de nuevo.
           </p>
         )}
